@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project: Us</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender and grown-up, told in the language of a builder
+   IDEA: a set of architectural drawing sheets for one project, Project: Us, waiting on client approval
+   PICTURE: a hand-drawn house elevation that draws itself, a Yaba–Surulere site plan, a signature box
+   COLOUR and TYPE: blueprint blue ground, white linework, one red approval stamp; Architects Daughter + Barlow Condensed
+   LAYOUT: stacked drawing sheets, each with a title block; one column on phones */
+:root{color-scheme:dark;--bp:#0e3a6e;--bp2:#0b2f5a;--line:rgba(255,255,255,.9);--faint:rgba(255,255,255,.14);--ink:#f2f7ff;--mute:#b9cde6;--red:#ff5a4e}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip;background-color:var(--bp)}
+body::before,body::after{content:"";position:fixed;inset:-200px;z-index:-1;pointer-events:none}
+body::before{background-image:linear-gradient(var(--faint) 1px,transparent 1px),linear-gradient(90deg,var(--faint) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+background-size:96px 96px,96px 96px,24px 24px,24px 24px;animation:grid 26s linear infinite}
+body::after{background-image:repeating-linear-gradient(35deg,transparent 0 220px,rgba(255,255,255,.07) 220px 221px,transparent 221px 520px),repeating-linear-gradient(-55deg,transparent 0 340px,rgba(255,255,255,.05) 340px 341px,transparent 341px 760px);animation:drift 60s linear infinite alternate}
+@keyframes grid{to{transform:translate(96px,96px)}}
+@keyframes drift{to{transform:translate(-180px,120px)}}
+.hand{font-family:"Architects Daughter",cursive}
+.sheet{max-width:880px;margin:0 auto;padding:clamp(22px,5vw,48px) max(4vw,16px)}
+.frame{border:2px solid var(--line);outline:1px solid var(--line);outline-offset:5px;padding:clamp(18px,4vw,34px);position:relative;background:rgba(11,47,90,.55)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h1{font-size:clamp(44px,12vw,84px);letter-spacing:.5px}
+h2{font-size:clamp(30px,7vw,44px)}
+p{margin:0 0 14px;max-width:62ch}
+.note{font-family:"Architects Daughter",cursive;color:var(--mute);font-size:17px}
+.fig svg{width:100%;height:auto;display:block}
+.draw path,.draw line,.draw rect,.draw circle,.draw polyline{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.draw .thin{stroke-width:1;opacity:.6}
+.draw .dash{stroke-dasharray:6 6}
+.draw .heart{fill:var(--red);stroke:none}
+.draw text{fill:var(--ink);font:18px "Architects Daughter",cursive;stroke:none}
+.anim path,.anim line,.anim rect,.anim polyline,.anim circle{stroke-dasharray:var(--len,1200);stroke-dashoffset:var(--len,1200);animation:ink 3.2s ease forwards}
+@keyframes ink{to{stroke-dashoffset:0}}
+.tb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--line);margin-top:22px}
+.tb div{padding:8px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tb div:nth-child(4n){border-right:0}
+.tb div:nth-last-child(-n+4){border-bottom:0}
+.tb small{display:block;font:600 13px "Barlow Condensed";color:var(--mute);letter-spacing:.4px}
+.tb span{font:20px/1.25 "Architects Daughter",cursive}
+.tb .w2{grid-column:span 2}
+.sheetno{position:absolute;top:-14px;right:18px;background:var(--bp);padding:0 10px;font:600 15px "Barlow Condensed";color:var(--mute)}
+.specs{list-style:none;padding:0;margin:8px 0 0}
+.specs li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px dashed var(--faint)}
+.specs b{font:600 18px "Barlow Condensed";color:var(--mute)}
+.specs span{font:19px/1.45 "Architects Daughter",cursive}
+.phases{display:grid;gap:12px;margin-top:10px}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:14px 16px;border:1.5px solid var(--line)}
+.ph h3{margin:0;font:600 22px "Barlow Condensed"}
+.ph p{grid-column:1/-1;margin:0;color:var(--mute);font-size:16px}
+.ph .st{font:600 15px "Barlow Condensed";padding:2px 10px;border:1.5px solid currentColor;white-space:nowrap}
+.ph.paused .st{color:var(--mute)}.ph.paused .bar i{background:var(--mute)}
+.ph.done .st{color:#9fe3b0}.ph.now .st{color:#ffe08a}.ph.wait .st{color:var(--red)}
+.bar{grid-column:1/-1;height:6px;background:var(--faint)}.bar i{display:block;height:100%;background:var(--line)}
+.sign{border:2px solid var(--line);background:rgba(255,255,255,.04);position:relative;height:200px;touch-action:none;margin:14px 0 8px}
+.sign canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.sign .ph-txt{position:absolute;left:16px;bottom:12px;color:var(--mute);pointer-events:none;font-family:"Architects Daughter",cursive}
+.sign .base{position:absolute;left:16px;right:16px;bottom:44px;border-top:1.5px dashed var(--mute);pointer-events:none}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.btn{appearance:none;min-height:50px;padding:0 22px;border:2px solid var(--line);background:var(--ink);color:var(--bp2);font:700 19px "Barlow Condensed";letter-spacing:.3px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:focus-visible{outline:3px solid #ffe08a;outline-offset:3px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;font:16px Barlow;cursor:pointer;min-height:44px;padding:0}
+.stamp{position:absolute;right:8%;top:18%;transform:rotate(-14deg) scale(2.4);opacity:0;border:5px double var(--red);color:var(--red);padding:6px 18px;font:700 clamp(30px,8vw,46px)/1 "Barlow Condensed";letter-spacing:2px;text-align:center;pointer-events:none}
+.stamp small{display:block;font-size:14px;letter-spacing:1px}
+.stamp.on{animation:stamp .45s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes stamp{to{opacity:.92;transform:rotate(-14deg) scale(1)}}
+.after{display:none;margin-top:18px}
+.after.on{display:block;animation:fade 1s ease}
+.pause{display:none;margin-top:14px}
+.pause.on{display:block;animation:fade .6s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.down{display:block;margin:26px auto 0;text-align:center;color:var(--mute);font-family:"Architects Daughter";text-decoration:none}
+.dev{max-width:880px;margin:0 auto 30px;padding:0 max(4vw,16px);font-size:14px;color:var(--mute)}
+@media(max-width:600px){.tb{grid-template-columns:repeat(2,minmax(0,1fr))}.tb div:nth-child(4n){border-right:1px solid var(--line)}.tb div:nth-child(2n){border-right:0}.tb div:nth-last-child(-n+4){border-bottom:1px solid var(--line)}.tb div:nth-last-child(-n+2){border-bottom:0}.tb .w2{grid-column:span 2;border-right:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}body::before,body::after{animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- SHEET 1: COVER -->
+<section class="sheet">
+  <div class="frame">
+    <div class="sheetno">Sheet 1 of 5</div>
+    <p class="note">For your eyes only, May.</p>
+    <h1>Project: Us</h1>
+    <p>I've spent my whole career drawing things before they get built. This is the first one I've drawn for myself.</p>
+    <div class="fig">
+      <svg viewBox="0 0 600 300" class="draw anim" id="house" aria-label="Line drawing of a small house with two people standing in front of it">
+        <line class="thin" x1="20" y1="260" x2="580" y2="260"/>
+        <polyline points="150,260 150,140 300,50 450,140 450,260"/>
+        <line x1="130" y1="152" x2="300" y2="40"/><line x1="300" y1="40" x2="470" y2="152"/>
+        <rect x="270" y="180" width="60" height="80"/>
+        <circle cx="318" cy="222" r="3"/>
+        <rect x="180" y="160" width="60" height="50"/><line class="thin" x1="210" y1="160" x2="210" y2="210"/>
+        <rect x="360" y="160" width="60" height="50"/><line class="thin" x1="390" y1="160" x2="390" y2="210"/>
+        <rect x="380" y="70" width="26" height="46"/>
+        <!-- two figures -->
+        <circle cx="492" cy="198" r="9"/><line x1="492" y1="207" x2="492" y2="238"/><line x1="492" y1="238" x2="484" y2="260"/><line x1="492" y1="238" x2="500" y2="260"/><line x1="492" y1="216" x2="508" y2="226"/>
+        <circle cx="524" cy="200" r="8"/><path d="M524 208 L514 240 L534 240 Z"/><line x1="519" y1="240" x2="517" y2="260"/><line x1="529" y1="240" x2="531" y2="260"/><line x1="519" y1="218" x2="508" y2="226"/>
+        <path class="heart" d="M508 176c-6-4-10-8-10-12 0-3 2-5 5-5 2 0 4 1 5 3 1-2 3-3 5-3 3 0 5 2 5 5 0 4-4 8-10 12z"/>
+        <line class="thin dash" x1="60" y1="284" x2="540" y2="284"/>
+        <text x="250" y="298">1 : forever</text>
+      </svg>
+    </div>
+    <div class="tb">
+      <div class="w2"><small>Client</small><span>Mariam Mamoke Alimi</span></div>
+      <div class="w2"><small>Designed and built by</small><span>Seun Mosaku</span></div>
+      <div class="w2"><small>Site</small><span>Somewhere between Yaba and Surulere, Lagos</span></div>
+      <div><small>Date</small><span>3 Dec 2026</span></div>
+      <div><small>Status</small><span>Awaiting client</span></div>
+    </div>
+    <a class="down" href="#site">Keep scrolling, it's a full set of drawings ↓</a>
+  </div>
+</section>
+
+<!-- SHEET 2: SITE PLAN -->
+<section class="sheet" id="site">
+  <div class="frame">
+    <div class="sheetno">Sheet 2 of 5</div>
+    <h2>Site plan</h2>
+    <p>Every good project starts with the land. Ours sits on the stretch of Lagos between your side and mine.</p>
+    <div class="fig">
+      <svg viewBox="0 0 600 320" class="draw" aria-label="Site plan showing Yaba and Surulere joined by a dashed route with a heart in the middle">
+        <path class="thin" d="M30 60 C160 30 260 110 330 90 S520 40 580 80"/>
+        <path class="thin" d="M20 250 C140 220 250 290 360 260 S520 220 590 250"/>
+        <path class="thin" d="M210 20 C200 120 240 200 220 310"/>
+        <path class="thin" d="M420 10 C440 110 400 210 430 310"/>
+        <rect x="380" y="70" width="150" height="80" rx="4"/>
+        <text x="420" y="117">YABA</text>
+        <text x="392" y="140" style="font-size:14px">your side</text>
+        <rect x="60" y="180" width="170" height="80" rx="4"/>
+        <text x="90" y="227">SURULERE</text>
+        <text x="80" y="250" style="font-size:14px">my side</text>
+        <path class="dash" d="M230 215 C290 200 300 160 330 150 S370 120 380 115"/>
+        <path class="heart" d="M318 160c-12-8-20-16-20-24 0-6 4-10 10-10 4 0 8 2 10 6 2-4 6-6 10-6 6 0 10 4 10 10 0 8-8 16-20 24z"/>
+        <text x="270" y="196" style="font-size:15px">proposed site</text>
+        <!-- north arrow -->
+        <line x1="555" y1="300" x2="555" y2="250"/><polyline points="545,262 555,250 565,262"/>
+        <text x="549" y="244" style="font-size:15px">N</text>
+      </svg>
+    </div>
+    <p class="note">Zoning note: the surveyor maintains that Surulere is better than Yaba. This remains under review.</p>
+    <p class="note">Survey error, 17 Sept: a possible sighting of the client at Lekki Phase 1 turned out to be someone else. Best mistake on record.</p>
+  </div>
+</section>
+
+<!-- SHEET 3: SPECIFICATION -->
+<section class="sheet">
+  <div class="frame">
+    <div class="sheetno">Sheet 3 of 5</div>
+    <h2>Specification</h2>
+    <p>Every project has a spec: the materials it can't be built without. These are yours, and the things I'll always provide.</p>
+    <ul class="specs" id="specs"></ul>
+  </div>
+</section>
+
+<!-- SHEET 4: PROGRAMME -->
+<section class="sheet">
+  <div class="frame">
+    <div class="sheetno">Sheet 4 of 5</div>
+    <h2>Project history</h2>
+    <p>Like every honest project manager, I'll tell you exactly how we got here, delays included.</p>
+    <div class="phases" id="phases"></div>
+  </div>
+</section>
+
+<!-- SHEET 5: APPROVAL -->
+<section class="sheet" id="approve">
+  <div class="frame">
+    <div class="sheetno">Sheet 5 of 5</div>
+    <h2>Client approval</h2>
+    <p>Nothing gets built without the client's approval, and this one needs yours.</p>
+    <p class="hand" style="font-size:clamp(26px,6.5vw,36px);line-height:1.25;color:var(--ink);margin:18px 0 6px">Mariam, will you be my girlfriend?</p>
+    <div class="sign" id="pad">
+      <canvas id="cv"></canvas>
+      <div class="base"></div>
+      <div class="ph-txt" id="padTxt">Sign here with your finger</div>
+      <div class="stamp" id="stamp">APPROVED<small>3 DEC 2026</small></div>
+    </div>
+    <div class="acts" id="acts">
+      <button class="btn" id="ok" disabled>Approve and sign</button>
+      <button class="btn ghost" id="wait">I need a moment</button>
+      <button class="link" id="clr">Clear signature</button>
+    </div>
+    <div class="pause" id="pause">
+      <p class="hand" style="font-size:22px">Take all the time you need. Good projects aren't rushed, and I'm not going anywhere.</p>
+    </div>
+    <div class="after" id="after">
+      <p class="hand" style="font-size:26px;line-height:1.35">Approved. Construction begins today.</p>
+      <p>You know that moment when you just know it's time to stop searching? This is mine. You make me feel like I've found someone to build the world with.</p>
+      <p>Thank you for saying yes, May. I'll build this with more care than anything I've ever built. Now look up.</p>
+      <p class="note">With love, Seun</p>
+    </div>
+  </div>
+</section>
+
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const specs=[
+ ['3.1','Foundation: your calm. Everything around you gets quieter, me included.'],
+ ['3.2','Structure: care. I can see how much you care about me, and I care about you just as much.'],
+ ['3.3','Materials: love, given freely. No shortcuts, no cheap substitutes.'],
+ ['3.4','Engineering: your entrepreneurial spirit. You see what things could become, the same way I do.'],
+ ['3.5','Lead consultant: you. Even when I already have the words in my head, I want your opinion first. You give me a second look at everything I build.'],
+ ['3.6','Kitchen: your okra, which I still think about. Ewa agoyin and agege bread on standby too.'],
+ ['3.7','Fridge: Ribena always in stock. Non-negotiable.'],
+ ['3.8','Walls: kept clear for your paintings. As many as you like.'],
+ ['3.9','Garden: big enough for a dog, when you\'re ready for one.'],
+ ['3.10','Finishing: your smile, rabbit teeth included. The best detail on the whole project.']
+];
+$('#specs').innerHTML=specs.map(([n,t])=>`<li><b>${esc(n)}</b><span>${esc(t)}</span></li>`).join('');
+
+const phases=[
+ ['Phase 1: First survey','Tolani introduced us: my cousin, and your best friend. I saw you a few times and kept looking, but I never really said anything.','done','Complete',100],
+ ['Phase 2: Early design','We finally talked, and went on a date at Dodo Pizza. But it was the wrong time for both of us, so the project was put on hold.','paused','On hold',40],
+ ['Phase 3: Restart','17 September 2026. I thought I saw you at Lekki Phase 1 and couldn\'t shout your name, so I texted to check. "Awwn, it\'s not me." It wasn\'t you, but it started everything again, and this time it fit.','done','Complete',100],
+ ['Phase 4: Approval','Asking you, properly.','now','In progress',60],
+ ['Phase 5: Build','A whole world, built together. Everything after your yes.','wait','Awaiting client',0]
+];
+$('#phases').innerHTML=phases.map(([h,p,c,s,w])=>`<div class="ph ${c}"><h3>${esc(h)}</h3><span class="st">${esc(s)}</span><p>${esc(p)}</p><div class="bar"><i style="width:${w}%"></i></div></div>`).join('');
+
+/* draw-on animation lengths */
+document.querySelectorAll('#house path,#house line,#house rect,#house polyline,#house circle').forEach(el=>{
+  try{const L=el.getTotalLength();el.style.setProperty('--len',Math.ceil(L))}catch(e){}
+});
+
+/* signature pad */
+const cv=$('#cv'),pad=$('#pad'),ctx=cv.getContext('2d');
+let drawing=false,inked=0,last=null,locked=false;
+const size=()=>{const r=pad.getBoundingClientRect(),d=window.devicePixelRatio||1;const img=inked?cv.toDataURL():null;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);ctx.lineWidth=2.6;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#ffffff';if(img){const i=new Image();i.onload=()=>ctx.drawImage(i,0,0,r.width,r.height);i.src=img}};
+const ro=new ResizeObserver(size);ro.observe(pad);
+const pt=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+cv.addEventListener('pointerdown',e=>{if(locked)return;drawing=true;last=pt(e);cv.setPointerCapture(e.pointerId);$('#padTxt').style.opacity=0});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;const p=pt(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();inked+=Math.hypot(p.x-last.x,p.y-last.y);last=p;if(inked>60)$('#ok').disabled=false});
+const end=()=>{drawing=false};
+cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+$('#clr').addEventListener('click',()=>{if(locked)return;ctx.clearRect(0,0,cv.width,cv.height);inked=0;$('#ok').disabled=true;$('#padTxt').style.opacity=1});
+$('#wait').addEventListener('click',()=>$('#pause').classList.add('on'));
+$('#ok').addEventListener('click',()=>{
+  locked=true;$('#stamp').classList.add('on');$('#pause').classList.remove('on');
+  $('#acts').style.display='none';
+  setTimeout(()=>{$('#after').classList.add('on');$('#after').scrollIntoView({behavior:'smooth',block:'center'})},700);
+});
+}
+</script>
+</body>
+</html>
